@@ -1,0 +1,103 @@
+<!-- 创建订单页面 -->
+<view class="container">
+  <view class="section">
+    <view class="section-title">入住信息</view>
+    <view class="date-range">
+      <view class="date-item">
+        <text class="date-label">入住</text>
+        <text class="date-value">{{checkInDate}}</text>
+      </view>
+      <view class="night-count">{{nights}}晚</view>
+      <view class="date-item">
+        <text class="date-label">退房</text>
+        <text class="date-value">{{checkOutDate}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">房型信息</view>
+    <view class="room-info">
+      <image class="room-image" src="{{roomType.images[0]}}" mode="aspectFill"></image>
+      <view class="room-detail">
+        <text class="room-name">{{roomType.name}}</text>
+        <text class="room-price">￥{{totalAmount}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">入住人信息</view>
+    <view class="form">
+      <view class="form-item">
+        <text class="form-label">姓名</text>
+        <input
+          class="form-input"
+          placeholder="请输入入住人姓名"
+          value="{{guestName}}"
+          bindinput="onGuestNameInput"
+        />
+      </view>
+      <view class="form-item">
+        <text class="form-label">手机号</text>
+        <input
+          class="form-input"
+          type="number"
+          placeholder="请输入手机号"
+          value="{{guestPhone}}"
+          bindinput="onGuestPhoneInput"
+        />
+      </view>
+      <view class="form-item">
+        <text class="form-label">身份证号</text>
+        <input
+          class="form-input"
+          placeholder="请输入身份证号(选填)"
+          value="{{guestIdCard}}"
+          bindinput="onGuestIdCardInput"
+        />
+      </view>
+      <view class="form-item">
+        <text class="form-label">入住人数</text>
+        <input
+          class="form-input"
+          type="number"
+          value="{{guestCount}}"
+          bindinput="onGuestCountInput"
+        />
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">特殊要求</view>
+    <textarea
+      class="special-requests"
+      placeholder="请输入特殊要求(选填)"
+      value="{{specialRequests}}"
+      bindinput="onSpecialRequestsInput"
+    ></textarea>
+  </view>
+
+  <view class="section">
+    <view class="section-title">价格明细</view>
+    <view class="price-detail">
+      <view class="price-item" wx:for="{{priceDetails}}" wx:key="date">
+        <text class="price-date">{{item.date}}</text>
+        <text class="price-amount">￥{{item.price}}</text>
+      </view>
+      <view class="price-total">
+        <text class="total-label">总计</text>
+        <text class="total-amount">￥{{totalAmount}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="footer">
+    <view class="total-price">
+      <text class="total-label">总价:</text>
+      <text class="total-amount">￥{{totalAmount}}</text>
+    </view>
+    <button class="submit-btn" bindtap="onSubmit">提交订单</button>
+  </view>
+</view>

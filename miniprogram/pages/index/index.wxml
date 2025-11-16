@@ -1,0 +1,65 @@
+<!-- 首页 -->
+<view class="container">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <view class="search-input" bindtap="onSearchTap">
+      <image class="search-icon" src="/images/search.png"></image>
+      <text class="search-text">搜索酒店/民宿</text>
+    </view>
+  </view>
+
+  <!-- 城市选择 -->
+  <view class="city-selector" bindtap="onCitySelect">
+    <text class="city-name">{{currentCity}}</text>
+    <image class="arrow-icon" src="/images/arrow-down.png"></image>
+  </view>
+
+  <!-- 酒店列表 -->
+  <scroll-view
+    class="hotel-list"
+    scroll-y
+    bindscrolltolower="onLoadMore"
+    lower-threshold="100"
+  >
+    <view
+      class="hotel-item"
+      wx:for="{{hotels}}"
+      wx:key="id"
+      bindtap="onHotelTap"
+      data-id="{{item.id}}"
+    >
+      <image class="hotel-image" src="{{item.logo || '/images/hotel-default.png'}}" mode="aspectFill"></image>
+      <view class="hotel-info">
+        <view class="hotel-name">{{item.name}}</view>
+        <view class="hotel-address">{{item.district}} {{item.address}}</view>
+        <view class="hotel-rating">
+          <view class="stars">
+            <text class="star" wx:for="{{5}}" wx:key="index">
+              {{index < Math.floor(item.avg_rating || 0) ? '★' : '☆'}}
+            </text>
+          </view>
+          <text class="review-count">{{item.review_count}}条评价</text>
+        </view>
+        <view class="hotel-price">
+          <text class="price-label">￥</text>
+          <text class="price-value">{{item.min_price}}</text>
+          <text class="price-unit">起</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 加载状态 -->
+    <view class="loading-more" wx:if="{{hasMore}}">
+      <text>加载中...</text>
+    </view>
+    <view class="no-more" wx:if="{{!hasMore && hotels.length > 0}}">
+      <text>没有更多了</text>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty" wx:if="{{hotels.length === 0 && !loading}}">
+      <image src="/images/empty.png" class="empty-image"></image>
+      <text class="empty-text">暂无酒店</text>
+    </view>
+  </scroll-view>
+</view>
